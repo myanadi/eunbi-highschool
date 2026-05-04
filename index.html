@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>계룡 은비고교 (隱秘高校)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --white: #ffffff;
+  --ink: #1a1814;
+  --ink-2: #3a3530;
+  --ink-3: #7a746c;
+  --ink-4: #b8b0a4;
+  --gold: #8a6e3a;
+  --gold-b: rgba(138,110,58,0.18);
+  --gold-bg: rgba(138,110,58,0.05);
+  --myungbu: #2a3a4e;
+  --myungbu-l: rgba(42,58,78,0.08);
+  --sinseon: #5a4a1a;
+  --sinseon-l: rgba(90,74,26,0.08);
+  --tosok: #5a2010;
+  --tosok-l: rgba(90,32,16,0.08);
+  --myungri: #1a3050;
+  --myungri-l: rgba(26,48,80,0.08);
+  --heugmu: #2a1a3a;
+  --nav-h: 62px;
+  --serif: 'Noto Serif KR', serif;
+  --sans: 'Noto Sans KR', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(247,245,240,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-b);z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;}
+.nav-logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);}
+.nav-logo-kr{font-family:var(--serif);font-size:15px;font-weight:900;letter-spacing:0.06em;}
+.nav-logo-hanja{font-family:var(--serif);font-size:10px;color:var(--gold);letter-spacing:0.15em;opacity:.75;}
+.nav-menu{display:flex;list-style:none;}
+.nav-menu a{display:block;padding:0 16px;height:var(--nav-h);line-height:var(--nav-h);font-size:12.5px;font-weight:400;letter-spacing:0.08em;color:var(--ink-2);text-decoration:none;transition:color .2s;position:relative;}
+.nav-menu a::after{content:'';position:absolute;bottom:0;left:16px;right:16px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .2s ease;transform-origin:left;}
+.nav-menu a:hover{color:var(--ink);}
+.nav-menu a:hover::after,.nav-menu a.active::after{transform:scaleX(1);}
+.nav-menu a.active{color:var(--ink);font-weight:500;}
+
+/* ===== 공통 ===== */
+.sec{padding:96px 0;max-width:1080px;margin:0 auto;padding-left:48px;padding-right:48px;}
+.sec-full{padding:96px 0;}
+.sec-full>.inner{max-width:1080px;margin:0 auto;padding:0 48px;}
+.tag{font-size:10px;letter-spacing:.4em;color:var(--gold);display:block;margin-bottom:10px;}
+.sec-title{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.01em;margin-bottom:14px;}
+.sec-desc{font-size:13.5px;color:var(--ink-3);max-width:520px;line-height:1.85;margin-bottom:48px;}
+.gold-line{width:40px;height:2px;background:var(--gold);margin:16px 0 44px;opacity:.55;}
+.border-top{border-top:1px solid var(--gold-b);}
+.bg-white{background:var(--white);}
+
+/* ===== HERO ===== */
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h)+40px) 24px 80px;position:relative;overflow:hidden;}
+.hero-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.hero-ring{position:absolute;border-radius:50%;border:1px solid var(--gold-b);}
+.hero-hanja{font-family:var(--serif);font-size:clamp(72px,12vw,120px);font-weight:900;color:var(--ink);line-height:1;letter-spacing:.08em;position:relative;z-index:1;margin-bottom:6px;}
+.hero-name{font-family:var(--serif);font-size:clamp(16px,2.5vw,22px);font-weight:300;color:var(--ink-2);letter-spacing:.35em;position:relative;z-index:1;margin-bottom:28px;}
+.hero-slogan-wrap{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;gap:8px;}
+.hero-slogan{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.2em;padding:10px 28px;border:1px solid var(--gold-b);}
+.hero-slogan-kr{font-size:11px;color:var(--ink-3);letter-spacing:.08em;}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;letter-spacing:.3em;color:var(--ink-4);z-index:1;animation:scrollBounce 2s infinite;}
+.hero-scroll::before{content:'';width:1px;height:28px;background:var(--gold-b);}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+
+/* ===== 학교 소개 ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.about-card{padding:28px 28px 28px 32px;background:var(--white);border:1px solid var(--gold-b);position:relative;}
+.about-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);opacity:.4;}
+.about-card-title{font-family:var(--serif);font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--gold);margin-bottom:12px;}
+.about-card p{font-size:13px;color:var(--ink-2);line-height:1.95;}
+.about-info-list{display:flex;flex-direction:column;}
+.about-row{display:flex;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(138,110,58,.1);}
+.about-row:first-child{border-top:1px solid rgba(138,110,58,.1);}
+.about-lbl{font-size:11px;letter-spacing:.12em;color:var(--ink-3);min-width:80px;flex-shrink:0;}
+.about-val{font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:600;letter-spacing:.04em;}
+
+/* ===== 학부 안내 ===== */
+.dept-tabs{display:flex;border-bottom:1px solid var(--gold-b);margin-bottom:44px;overflow-x:auto;}
+.dept-tab{padding:13px 24px;font-size:13px;letter-spacing:.08em;color:var(--ink-3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;white-space:nowrap;font-family:var(--serif);}
+.dept-tab:hover{color:var(--ink);}
+.dept-tab.active{color:var(--ink);font-weight:700;border-bottom-color:var(--ink);}
+.dept-panel{display:none;}
+.dept-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:44px;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.dept-badge{display:inline-block;padding:3px 12px;border:1px solid;font-size:9px;letter-spacing:.2em;margin-bottom:14px;font-family:var(--serif);}
+.dept-name{font-family:var(--serif);font-size:30px;font-weight:900;margin-bottom:5px;letter-spacing:.04em;}
+.dept-name-sub{font-size:11px;letter-spacing:.18em;color:var(--ink-3);margin-bottom:20px;display:block;}
+.dept-desc{font-size:13px;color:var(--ink-2);line-height:1.9;margin-bottom:18px;}
+.dept-kws{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;}
+.dept-kw{padding:3px 10px;font-size:10px;border:1px solid var(--gold-b);color:var(--ink-3);}
+.dept-detail-lbl{font-size:9.5px;letter-spacing:.28em;color:var(--ink-3);padding-bottom:8px;border-bottom:1px solid var(--gold-b);margin-bottom:14px;}
+.dept-building-name{font-family:var(--serif);font-size:15px;font-weight:700;margin-bottom:5px;}
+.dept-building-desc{font-size:12px;color:var(--ink-3);line-height:1.8;margin-bottom:18px;}
+.dept-courses{display:flex;flex-direction:column;gap:5px;}
+.dept-course{font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:baseline;}
+.dept-course::before{content:'—';color:var(--gold);opacity:.6;flex-shrink:0;}
+.dept-stat{margin-top:18px;}
+.dept-stat-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.dept-stat-lbl{font-size:10px;color:var(--ink-3);min-width:40px;}
+.dept-stat-track{flex:1;height:3px;background:rgba(138,110,58,.1);}
+.dept-stat-fill{height:100%;transition:width 1s ease;}
+.mb-b{color:var(--myungbu);}
+.ss-b{color:var(--sinseon);}
+.ts-b{color:var(--tosok);}
+.mr-b{color:var(--myungri);}
+
+/* 흑무계 잠금 */
+.heugmu-locked{position:relative;cursor:pointer;}
+.heugmu-overlay{position:absolute;inset:0;background:rgba(18,12,26,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s;z-index:10;}
+.heugmu-overlay.unlocked{opacity:0;pointer-events:none;}
+.heugmu-lock-icon{font-size:28px;opacity:.5;}
+.heugmu-lock-text{font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:rgba(185,147,211,.9);text-align:center;line-height:1.8;}
+.heugmu-lock-btn{padding:6px 18px;border:1px solid rgba(185,147,211,.5);font-size:9px;letter-spacing:.25em;color:rgba(185,147,211,.9);cursor:pointer;transition:all .2s;background:none;font-family:var(--serif);}
+.heugmu-lock-btn:hover{background:rgba(185,147,211,.15);color:rgba(215,177,241,.9);}
+.heugmu-access-text{font-size:9px;letter-spacing:.15em;color:rgba(185,147,211,.8);animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.heugmu-content{padding:24px; transition: filter 0.5s ease;}
+.heugmu-content .dept-badge{border-color:rgba(185,147,211,.6);color:rgba(185,147,211,.9);}
+.heugmu-content .dept-name{color:rgba(185,147,211,.95);}
+
+/* ===== 교복 안내 ===== */
+.costume-intro{font-size:13px;color:var(--ink-2);line-height:1.9;max-width:640px;margin-bottom:44px;}
+.costume-tpo{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:40px;}
+.tpo-card{padding:28px 22px;background:var(--white);border:1px solid rgba(138,110,58,.08);}
+.tpo-num{font-family:var(--serif);font-size:28px;font-weight:900;color:rgba(138,110,58,.15);margin-bottom:8px;line-height:1;}
+.tpo-title{font-family:var(--serif);font-size:15px;font-weight:700;margin-bottom:4px;letter-spacing:.04em;}
+.tpo-sub{font-size:10px;letter-spacing:.15em;color:var(--ink-3);margin-bottom:12px;display:block;}
+.tpo-desc{font-size:12px;color:var(--ink-3);line-height:1.85;}
+.costume-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.costume-card{padding:24px 18px;background:var(--white);border-top:3px solid;border-left:1px solid rgba(138,110,58,.06);border-right:1px solid rgba(138,110,58,.06);border-bottom:1px solid rgba(138,110,58,.06);}
+.costume-faction{font-size:9px;letter-spacing:.18em;margin-bottom:8px;display:block;font-weight:500;}
+.costume-name{font-family:var(--serif);font-size:15px;font-weight:700;margin-bottom:10px;}
+.costume-item{font-size:11.5px;color:var(--ink-2);line-height:1.8;display:flex;gap:6px;align-items:baseline;margin-bottom:4px;}
+.costume-item::before{content:'·';color:var(--gold);opacity:.6;flex-shrink:0;}
+.costume-heugmu{background:#0e0c0a;border-top-color:rgba(185,147,211,.8) !important;}
+.costume-heugmu .costume-faction{color:rgba(185,147,211,.9);}
+.costume-heugmu .costume-name{color:rgba(185,147,211,.95);}
+.costume-heugmu .costume-item{color:rgba(255,255,255,.85);}
+.costume-heugmu .costume-item::before{color:rgba(185,147,211,.8);}
+
+/* ===== 캠퍼스 ===== */
+.campus-layout{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start;}
+.campus-map-wrap{background:#080c0f;border:1px solid var(--gold-b);overflow:hidden;}
+.campus-map-wrap svg{width:100%;height:auto;display:block;}
+.map-hs{cursor:pointer;}
+.map-hs:hover{filter:brightness(1.25);}
+.map-hs.active-hs{filter:brightness(1.5) drop-shadow(0 0 6px currentColor);}
+.campus-panel{position:sticky;top:calc(var(--nav-h)+20px);}
+.campus-default{padding:28px 22px;background:var(--white);border:1px solid var(--gold-b);text-align:center;}
+.campus-default-icon{font-size:26px;opacity:.25;margin-bottom:10px;}
+.campus-default p{font-size:12px;color:var(--ink-3);line-height:1.85;}
+.campus-card{display:none;padding:26px 22px;background:var(--white);border:1px solid var(--gold-b);border-top:3px solid;animation:fadeUp .25s ease;}
+.campus-card.show{display:block;}
+.campus-card-icon{font-size:22px;margin-bottom:8px;display:block;}
+.campus-card-name{font-family:var(--serif);font-size:18px;font-weight:900;margin-bottom:3px;}
+.campus-card-sub{font-size:10px;letter-spacing:.15em;color:var(--ink-3);margin-bottom:14px;display:block;}
+.campus-card-desc{font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-bottom:12px;}
+.campus-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.campus-tag{font-size:9px;padding:2px 8px;border:1px solid var(--gold-b);color:var(--ink-3);}
+.campus-restricted{display:inline-block;margin-top:10px;font-size:9px;letter-spacing:.18em;color:rgba(180,40,40,.7);border:1px solid rgba(180,40,40,.2);padding:3px 10px;}
+
+/* ===== 학사 안내 ===== */
+.academics-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.curriculum-list{display:flex;flex-direction:column;}
+.cur-item{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid rgba(138,110,58,.1);align-items:baseline;}
+.cur-num{font-family:var(--serif);font-size:11px;color:var(--gold);opacity:.7;min-width:18px;flex-shrink:0;}
+.cur-name{font-family:var(--serif);font-size:14px;font-weight:600;margin-bottom:3px;}
+.cur-desc{font-size:11.5px;color:var(--ink-3);line-height:1.75;}
+.karma-box{margin-top:36px;padding:24px 26px;border:1px solid var(--gold-b);background:var(--gold-bg);position:relative;}
+.karma-box::before{content:'業報';position:absolute;top:-11px;left:22px;background:var(--bg);padding:0 8px;font-family:var(--serif);font-size:12px;font-weight:900;color:var(--gold);}
+.karma-box p{font-size:13px;color:var(--ink-2);line-height:1.9;}
+.karma-box ul{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:5px;}
+.karma-box li{font-size:11.5px;color:var(--ink-3);display:flex;gap:8px;}
+.karma-box li::before{content:'·';color:var(--gold);flex-shrink:0;}
+.cal-list{display:flex;flex-direction:column;}
+.cal-item{display:grid;grid-template-columns:80px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(138,110,58,.1);align-items:baseline;}
+.cal-month{font-family:var(--serif);font-size:11px;color:var(--gold);letter-spacing:.08em;}
+.cal-event{font-size:13px;font-weight:500;margin-bottom:2px;}
+.cal-desc{font-size:11px;color:var(--ink-3);line-height:1.7;}
+.절기-section-title{font-size:10px;letter-spacing:.3em;color:var(--gold);padding-bottom:8px;border-bottom:1px solid var(--gold-b);margin-bottom:0;margin-top:40px;}
+
+/* ===== 구성원 ===== */
+.member-tabs{display:flex;border-bottom:1px solid var(--gold-b);margin-bottom:44px;}
+.member-tab{padding:12px 22px;font-size:13px;letter-spacing:.08em;color:var(--ink-3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;font-family:var(--serif);}
+.member-tab:hover{color:var(--ink);}
+.member-tab.active{color:var(--ink);font-weight:700;border-bottom-color:var(--ink);}
+.member-panel{display:none;}
+.member-panel.active{display:block;animation:fadeUp .3s ease;}
+.staff-sec{margin-bottom:44px;}
+.staff-sec-title{font-size:9.5px;letter-spacing:.32em;color:var(--gold);padding-bottom:8px;border-bottom:1px solid var(--gold-b);margin-bottom:16px;}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.staff-card{padding:18px 18px 16px;background:var(--white);border:1px solid rgba(138,110,58,.1);transition:box-shadow .2s;}
+.staff-card:hover{box-shadow:0 2px 16px rgba(0,0,0,.06);}
+.staff-role{font-size:9px;letter-spacing:.2em;color:var(--gold);margin-bottom:5px;display:block;}
+.staff-name{font-family:var(--serif);font-size:15px;font-weight:900;margin-bottom:3px;}
+.staff-id{font-size:11px;color:var(--ink-3);margin-bottom:8px;}
+.staff-desc{font-size:11px;color:var(--ink-3);line-height:1.8;border-top:1px solid rgba(138,110,58,.08);padding-top:8px;}
+.student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.stu-card{padding:22px 18px;background:var(--white);border:1px solid rgba(138,110,58,.08);border-top:3px solid;transition:box-shadow .2s,transform .2s;}
+.stu-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.07);transform:translateY(-2px);}
+.stu-faction{font-size:9px;letter-spacing:.18em;margin-bottom:5px;display:block;font-weight:500;}
+.stu-name{font-family:var(--serif);font-size:17px;font-weight:900;margin-bottom:2px;}
+.stu-role{font-size:11px;color:var(--ink-3);margin-bottom:8px;}
+.stu-id{font-size:11px;color:var(--ink-2);padding:5px 9px;background:var(--bg);margin-bottom:9px;}
+.stu-desc{font-size:11px;color:var(--ink-3);line-height:1.8;}
+.stu-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px;}
+.stu-tag{font-size:9px;padding:2px 7px;border:1px solid rgba(138,110,58,.12);color:var(--ink-3);}
+
+/* 흑무계 학생 카드 */
+.stu-card.heugmu-card{background:#0e0c12;border-top-color:rgba(185,147,211,.8);}
+.stu-card.heugmu-card .stu-faction{color:rgba(185,147,211,.9);}
+.stu-card.heugmu-card .stu-name{color:rgba(185,147,211,.95);}
+.stu-card.heugmu-card .stu-role,.stu-card.heugmu-card .stu-desc{color:rgba(255,255,255,.85);}
+.stu-card.heugmu-card .stu-id{background:rgba(185,147,211,.2);color:rgba(255,255,255,.85);}
+
+/* ===== FOOTER ===== */
+footer{background:var(--ink);color:rgba(255,255,255,.25);text-align:center;padding:40px 24px;}
+.footer-logo{font-family:var(--serif);font-size:17px;font-weight:900;color:rgba(255,255,255,.55);letter-spacing:.15em;margin-bottom:6px;}
+.footer-slogan{font-family:var(--serif);font-size:10px;letter-spacing:.2em;color:rgba(138,110,58,.45);margin-bottom:14px;}
+footer p{font-size:10.5px;letter-spacing:.1em;}
+
+/* ===== 미디어 쿼리 (모바일 반응형) ===== */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; overflow-x: auto; white-space: nowrap; }
+  .sec, .sec-full > .inner { padding-left: 20px; padding-right: 20px; padding-top: 60px; padding-bottom: 60px; }
+  .about-grid, .dept-panel.active, .campus-layout, .academics-grid, .heugmu-content { grid-template-columns: 1fr !important; gap: 24px; }
+  .costume-tpo, .costume-grid { grid-template-columns: 1fr; }
+  .hero-hanja { font-size: 60px; }
+  .hero-name { font-size: 16px; margin-bottom: 20px; }
+  .hero-slogan { padding: 8px 20px; }
+  .campus-map-wrap { border-bottom: none; }
+  .campus-panel { position: static; margin-top: 20px; }
+  .cal-item { grid-template-columns: 1fr; gap: 4px; }
+  .cal-month { margin-bottom: 4px; }
+  .stu-card, .staff-card, .tpo-card { margin-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <span class="nav-logo-kr">계룡 은비 고등학교</span>
+    <span class="nav-logo-hanja">隱秘高等學校</span>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#about" class="nav-link">학교 소개</a></li>
+    <li><a href="#departments" class="nav-link">학부 안내</a></li>
+    <li><a href="#costume" class="nav-link">교복 안내</a></li>
+    <li><a href="#campus" class="nav-link">캠퍼스</a></li>
+    <li><a href="#academics" class="nav-link">학사 안내</a></li>
+    <li><a href="#members" class="nav-link">구성원</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-rings">
+    <div class="hero-ring" style="width:500px;height:500px;"></div>
+    <div class="hero-ring" style="width:700px;height:700px;opacity:.5;"></div>
+    <div class="hero-ring" style="width:900px;height:900px;opacity:.25;"></div>
+  </div>
+  <div class="hero-hanja">隱秘</div>
+  <div class="hero-name">계룡 은비 고등학교</div>
+  <div class="hero-slogan-wrap">
+    <div class="hero-slogan">知天命 守人間</div>
+    <div class="hero-slogan-kr">하늘의 뜻을 알고 인간 세상을 지킨다</div>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- 학교 소개 -->
+<section class="sec border-top" id="about">
+  <span class="tag">ABOUT · 학교 소개</span>
+  <h2 class="sec-title">은비고교를<br>소개합니다</h2>
+  <div class="gold-line"></div>
+  <div class="about-grid">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="about-card">
+        <div class="about-card-title">설립 목적</div>
+        <p>한반도에는 예로부터 신·요괴·귀신과 연이 닿은 혈통이 있어왔다. 이 능력들이 통제되지 않으면 인간 세상에 크고 작은 사건들이 터진다. 신계(神界)와 인간계가 합의하여 세운 본교는 능력 있는 10대들을 모아 제대로 교육시키고, 졸업 후 그 능력으로 세상의 균형을 유지하는 데 이바지하게 하는 것을 목적으로 창립되었다.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">교육 방침</div>
+        <p>보호와 육성을 기본으로 하되, 능력의 관리와 통제 또한 본교의 중요한 역할이다. 능력이 발현된 학생들은 본인 의지 또는 가문의 추천으로 입학하며, 졸업 후에는 각자의 능력에 맞는 역할로 자연스럽게 이어진다.</p>
+      </div>
+    </div>
+    <div class="about-info-list">
+      <div class="about-row"><span class="about-lbl">학교명</span><span class="about-val">계룡 은비(隱秘) 고등학교</span></div>
+      <div class="about-row"><span class="about-lbl">위치</span><span class="about-val">계룡산 결계 내부</span></div>
+      <div class="about-row"><span class="about-lbl">교훈</span><span class="about-val">知天命 守人間</span></div>
+      <div class="about-row"><span class="about-lbl">학부</span><span class="about-val">명부계 · 신선계 · 토속계 · 명리계</span></div>
+      <div class="about-row"><span class="about-lbl">교장</span><span class="about-val">마고 (麻姑)</span></div>
+      <div class="about-row"><span class="about-lbl">제휴 학교</span><span class="about-val">지리산 천왕고 · 한라산 백록고</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 학부 안내 -->
+<div class="sec-full bg-white border-top" id="departments">
+  <div class="inner">
+    <span class="tag">DEPARTMENTS · 학부 안내</span>
+    <h2 class="sec-title">4대 학부</h2>
+    <div class="gold-line"></div>
+    <div class="dept-tabs">
+      <div class="dept-tab active" onclick="switchDept('mb',this)">⚖ 명부계</div>
+      <div class="dept-tab" onclick="switchDept('ss',this)">☁ 신선계</div>
+      <div class="dept-tab" onclick="switchDept('ts',this)">👹 토속계</div>
+      <div class="dept-tab" onclick="switchDept('mr',this)">🧭 명리계</div>
+      <div class="dept-tab" style="color:rgba(185,147,211,.8);" onclick="switchDept('hm',this)">🚫 흑무계</div>
+    </div>
+
+    <!-- 명부계 -->
+    <div class="dept-panel active" id="dp-mb">
+      <div>
+        <span class="dept-badge mb-b" style="border-color:var(--myungbu)">명부계 (冥府系)</span>
+        <div class="dept-name mb-b">명부계</div>
+        <span class="dept-name-sub">MYUNGBU · 불교 명부 / 언령 계열</span>
+        <p class="dept-desc">규율과 원리원칙을 최우선으로 삼는 학부. 불교 명부계·사천왕·야차·아수라의 혈통을 이어받은 학생들이 중심을 이루며, 유학에서 비롯된 언령술(言靈術)을 흡수해 말과 글로 심판을 집행한다. 학생회와 선도부는 대대로 명부계가 맡아왔다.</p>
+        <div class="dept-kws"><span class="dept-kw">#규율</span><span class="dept-kw">#냉혈</span><span class="dept-kw">#원리원칙</span><span class="dept-kw">#원귀결박</span><span class="dept-kw">#언령술</span></div>
+        <div class="dept-stat">
+          <div class="dept-stat-row"><span class="dept-stat-lbl">전투력</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:95%;background:var(--myungbu)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">지략</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:64%;background:var(--myungbu)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">사교성</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:22%;background:var(--myungbu)"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="dept-detail-lbl">학부 시설</div>
+        <div class="dept-building-name">🏛 흑암각 (黑暗閣) · 북쪽 지하</div>
+        <div class="dept-building-desc">햇빛이 들지 않는 흑백 화강암 전각. 끝을 알 수 없는 지하 도서관과 업보 재판소(선도부실)가 있으며 항상 엄숙하고 조용하다.</div>
+        <div class="dept-detail-lbl">전공 심화 과목</div>
+        <div class="dept-courses">
+          <div class="dept-course">명부 형법 및 원귀 결박술</div>
+          <div class="dept-course">업보 판결 실무</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 신선계 -->
+    <div class="dept-panel" id="dp-ss">
+      <div>
+        <span class="dept-badge ss-b" style="border-color:var(--sinseon)">신선계 (神仙系)</span>
+        <div class="dept-name ss-b">신선계</div>
+        <span class="dept-name-sub">SINSEON · 도교 / 신선 계열</span>
+        <p class="dept-desc">태생부터 금수저이거나 속세를 초월한 마이웨이 성향의 엘리트 학부. 도교·옥황상제·용왕·신선·사방신의 혈통을 이어받았으며 기상 조작, 연단술, 비행술에 특화되어 있다. 학교 내에서 가장 오만하고 가장 강한 파벌 중 하나. 예체능 계열 학생도 많은 편.</p>
+        <div class="dept-kws"><span class="dept-kw">#엘리트</span><span class="dept-kw">#마이웨이</span><span class="dept-kw">#기상조작</span><span class="dept-kw">#연단술</span><span class="dept-kw">#비행술</span><span class="dept-kw">#예체능</span></div>
+        <div class="dept-stat">
+          <div class="dept-stat-row"><span class="dept-stat-lbl">전투력</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:82%;background:var(--sinseon)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">지략</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:72%;background:var(--sinseon)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">사교성</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:44%;background:var(--sinseon)"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="dept-detail-lbl">학부 시설</div>
+        <div class="dept-building-name">🏯 운상루 (雲上樓) · 동쪽 산 정상</div>
+        <div class="dept-building-desc">깎아지른 절벽 위 구름에 반쯤 가려진 화려한 누각. 비행술·축지법 없이는 등교하기 힘들다. 은은한 향냄새와 가야금 소리.</div>
+        <div class="dept-detail-lbl">전공 심화 과목</div>
+        <div class="dept-courses">
+          <div class="dept-course">기상 조작 및 자연 기운 제어</div>
+          <div class="dept-course">연단술(약학) — 단약 제조 및 응용</div>
+          <div class="dept-course">비행·축지 술법 심화</div>
+          <div class="dept-course">예체능 심화</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 토속계 -->
+    <div class="dept-panel" id="dp-ts">
+      <div>
+        <span class="dept-badge ts-b" style="border-color:var(--tosok)">토속계 (土俗系)</span>
+        <div class="dept-name ts-b">토속계</div>
+        <span class="dept-name-sub">TOSOK · 무속 / 토속 계열</span>
+        <p class="dept-desc">인간과 가장 친숙한 신들의 후손들이 모인 학부. 도깨비·구미호·성주신·삼신할매의 혈통을 이어받았으며 학교 내 모든 소문을 꿰뚫고 있는 정보통이자 인싸 집단이다. 실용적 주술에 능하며 현대 기술과 주술을 접목하는 데 가장 적극적이다.</p>
+        <div class="dept-kws"><span class="dept-kw">#인싸</span><span class="dept-kw">#자유분방</span><span class="dept-kw">#식신사역</span><span class="dept-kw">#현대주술</span><span class="dept-kw">#정보통</span></div>
+        <div class="dept-stat">
+          <div class="dept-stat-row"><span class="dept-stat-lbl">전투력</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:76%;background:var(--tosok)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">지략</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:52%;background:var(--tosok)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">사교성</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:96%;background:var(--tosok)"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="dept-detail-lbl">학부 시설</div>
+        <div class="dept-building-name">🏘 가람촌 · 남쪽 평지</div>
+        <div class="dept-building-desc">커다란 당산나무가 있는 한옥마을 형태. 곳곳의 평상에서 전통 음식을 먹거나 토속 놀이를 현대적으로 즐기는 가장 인간적이고 따뜻한 공간.</div>
+        <div class="dept-detail-lbl">전공 심화 과목</div>
+        <div class="dept-courses">
+          <div class="dept-course">식신(요괴) 사역 및 계약</div>
+          <div class="dept-course">주술 실습 — 굿·살풀이·정화 의식 등</div>
+          <div class="dept-course">현대적 주술과의 연계 실습</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 명리계 -->
+    <div class="dept-panel" id="dp-mr">
+      <div>
+        <span class="dept-badge mr-b" style="border-color:var(--myungri)">명리계 (命理系)</span>
+        <div class="dept-name mr-b">명리계</div>
+        <span class="dept-name-sub">MYUNGRI · 풍수명리 / 전략 계열</span>
+        <p class="dept-desc">기(氣)의 흐름을 읽고 예측해 설계하는 전략가 학부. 풍수지리·사주명리·관상·별자리를 다루며 전투력은 낮지만 진법·결계·공간 조작으로 어떤 파벌보다 강한 서포트를 제공한다. 신선계가 기운을 직접 다룬다면 명리계는 읽고 설계한다.</p>
+        <div class="dept-kws"><span class="dept-kw">#전략가</span><span class="dept-kw">#사주명리</span><span class="dept-kw">#풍수지리</span><span class="dept-kw">#진법설계</span><span class="dept-kw">#결계</span></div>
+        <div class="dept-stat">
+          <div class="dept-stat-row"><span class="dept-stat-lbl">전투력</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:28%;background:var(--myungri)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">지략</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:98%;background:var(--myungri)"></div></div></div>
+          <div class="dept-stat-row"><span class="dept-stat-lbl">사교성</span><div class="dept-stat-track"><div class="dept-stat-fill" style="width:54%;background:var(--myungri)"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="dept-detail-lbl">학부 시설</div>
+        <div class="dept-building-name">🔭 관성대 (觀星臺) · 서쪽 고지대</div>
+        <div class="dept-building-desc">지붕이 열리는 천문대와 팔각정이 결합된 건물. 내부 전체가 톱니바퀴처럼 돌아가며 별자리로 기운의 흐름을 실시간 분석한다.</div>
+        <div class="dept-detail-lbl">전공 심화 과목</div>
+        <div class="dept-courses">
+          <div class="dept-course">사주 데이터 분석 및 운명 독해</div>
+          <div class="dept-course">풍수 건축학 — 결계 설계 및 보수</div>
+          <div class="dept-course">공간 좌표 비틀기 및 진법 실전</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 흑무계 -->
+    <div class="dept-panel" id="dp-hm">
+      <div class="heugmu-locked" id="hm-locked" style="grid-column:1/-1;position:relative;">
+        <div class="heugmu-content" id="hm-content" style="display:grid;grid-template-columns:1fr 1fr;gap:44px;filter:blur(3px);pointer-events:none;user-select:none;">
+          <div>
+            <span class="dept-badge" style="border-color:#b24bf3;color:#b24bf3">흑무계(黑巫系)</span>
+            <div class="dept-name" style="color:#b24bf3">흑무계</div>
+            <span class="dept-name-sub" style="color:#b24bf3">폐지된 금기</span>
+            <p class="dept-desc" style="color:#b24bf3">흑주술·원귀·저주를 다루던 학부. 대형 사고 후 강제 폐지. 학교의 흑역사이자 메인 스토리 핵심 떡밥.</p>
+            <div class="dept-kws">
+              <span class="dept-kw" style="border-color:rgba(178,75,243,.4);color:#b24bf3">#흑주술</span>
+              <span class="dept-kw" style="border-color:rgba(178,75,243,.4);color:#b24bf3">#원귀</span>
+              <span class="dept-kw" style="border-color:rgba(178,75,243,.4);color:#b24bf3">#저주</span>
+              <span class="dept-kw" style="border-color:rgba(178,75,243,.4);color:#b24bf3">#폐지</span>
+            </div>
+          </div>
+          <div>
+            <div class="dept-detail-lbl" style="color:#b24bf3; border-bottom-color: rgba(178,75,243,.4);">상징</div>
+            <div class="dept-building-desc" style="color:#b24bf3">탁한 보라 + 핏빛 붉은색. 너덜너덜한 구형 교복 + 반쪽 하회탈로 정체 은폐.</div>
+            <div class="dept-detail-lbl" style="color:#b24bf3; border-bottom-color: rgba(178,75,243,.4);">현재</div>
+            <div class="dept-building-desc" style="color:#b24bf3">현재 학교 뒤편 대나무숲 속 '구 흑무계 본당 건물' 폐건물. 붉은 금줄과 봉인 부적 수백장. 봉인 부적이 누군가에 의해 조금씩 찢기는 중. 항상 주변보다 5°C 낮고 안개가 낌.</div>
+            <div class="dept-detail-lbl" style="color:#b24bf3; border-bottom-color: rgba(178,75,243,.4);">주요 인물</div>
+            <div class="dept-building-desc" style="color:#b24bf3">흑연 - 천재 흑마법사. 흑무계 폐지 후 학교의 그림자에 숨어살아간다는 소문이 돈다.</div>
+          </div>
+        </div>
+        <!-- 잠금 오버레이 -->
+        <div class="heugmu-overlay" id="hm-overlay">
+          <div class="heugmu-lock-icon">🔒</div>
+          <div class="heugmu-lock-text">데이터 접근 금지<br>운영자 권한이 필요합니다</div>
+          <button class="heugmu-lock-btn" onclick="unlockHeugmu()">권한 확인 요청</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 교복 안내 -->
+<section class="sec border-top" id="costume">
+  <span class="tag">COSTUME · 교복 안내</span>
+  <h2 class="sec-title">복장 시스템</h2>
+  <div class="gold-line"></div>
+  <p class="costume-intro">은비고교의 교복은 상황(TPO)에 따라 세 가지로 구분된다. 파벌별 노리개와 자수로 소속을 나타내며, 외부 임무 시에는 공통 철릭 코트를 착용한다.</p>
+
+  <div class="costume-tpo">
+    <div class="tpo-card">
+      <div class="tpo-num">①</div>
+      <div class="tpo-title">정복 (일상)</div>
+      <span class="tpo-sub">DAILY UNIFORM</span>
+      <p class="tpo-desc">저고리 셔츠 + 슬랙스·주름치마. 파벌별 노리개 색상과 자수로 소속을 구분한다. 기본 핏은 동일하되 파벌 성향에 따라 착용 방식이 제각각.</p>
+    </div>
+    <div class="tpo-card">
+      <div class="tpo-num">②</div>
+      <div class="tpo-title">전술복 (비무대회·공식 결투)</div>
+      <span class="tpo-sub">BATTLE COSTUME</span>
+      <p class="tpo-desc">파벌의 자존심이 걸린 전투 특화 복장.</p>
+    </div>
+    <div class="tpo-card">
+      <div class="tpo-num">③</div>
+      <div class="tpo-title">철릭 코트 (외부 임무)</div>
+      <span class="tpo-sub">FIELD COAT</span>
+      <p class="tpo-desc">학교 밖 임무 수행 시 사복 위에 착용하는 방검·방수·주술저항 처리된 검은 철릭.</p>
+    </div>
+  </div>
+
+  <div class="costume-grid">
+    <div class="costume-card" style="border-top-color:var(--myungbu)">
+      <span class="costume-faction" style="color:var(--myungbu)">⚖ 명부계</span>
+      <div class="costume-name" style="color:var(--myungbu)">흑암각 유니폼</div>
+      <div class="costume-item">흑색·은색 노리개</div>
+      <div class="costume-item">쇠사슬·피안화 자수</div>
+      <div class="costume-item">목끝까지 채운 금욕적 핏</div>
+      <div class="costume-item">전술복: 각 잡힌 검은 제복</div>
+    </div>
+    <div class="costume-card" style="border-top-color:var(--sinseon)">
+      <span class="costume-faction" style="color:var(--sinseon)">☁ 신선계</span>
+      <div class="costume-name" style="color:var(--sinseon)">운상루 유니폼</div>
+      <div class="costume-item">백색·금색 노리개</div>
+      <div class="costume-item">구름·학 자수</div>
+      <div class="costume-item">소매 넓고 찰랑거리는 우아한 핏</div>
+      <div class="costume-item">전술복: 찰랑이는 실크 선협물 스타일</div>
+    </div>
+    <div class="costume-card" style="border-top-color:var(--tosok)">
+      <span class="costume-faction" style="color:var(--tosok)">👹 토속계</span>
+      <div class="costume-name" style="color:var(--tosok)">가람촌 유니폼</div>
+      <div class="costume-item">적색·황동색 노리개</div>
+      <div class="costume-item">도깨비불·호랑이 자수</div>
+      <div class="costume-item">풀어헤친 자유분방한 핏</div>
+      <div class="costume-item">전술복: 전통 문양 그래피티 스카잔</div>
+    </div>
+    <div class="costume-card" style="border-top-color:var(--myungri)">
+      <span class="costume-faction" style="color:var(--myungri)">🧭 명리계</span>
+      <div class="costume-name" style="color:var(--myungri)">관성대 유니폼</div>
+      <div class="costume-item">남색·청동색 노리개</div>
+      <div class="costume-item">별자리·나침반 자수</div>
+      <div class="costume-item">조끼 착용 깔끔한 너드 핏</div>
+      <div class="costume-item">전술복: 다크 아카데미아 조끼 + 전술 부적 파우치</div>
+    </div>
+    <div class="costume-card costume-heugmu">
+      <span class="costume-faction">🚫 흑무계 잔당</span>
+      <div class="costume-name">구형 교복 (폐지)</div>
+      <div class="costume-item">탁한 보라·핏빛 붉은색</div>
+      <div class="costume-item">너덜너덜하게 찢긴 끝단</div>
+      <div class="costume-item">반쪽 하회탈·처사모로 정체 은폐</div>
+      <div class="costume-item">오랜 시간 숨어 지낸 흔적</div>
+    </div>
+  </div>
+</section>
+
+<!-- 캠퍼스 -->
+<section class="sec border-top" id="campus">
+  <span class="tag">CAMPUS · 캠퍼스 안내</span>
+  <h2 class="sec-title">캠퍼스 시설</h2>
+  <div class="gold-line"></div>
+  <p class="sec-desc">지도에서 건물이나 시설을 클릭하면 상세 정보를 확인할 수 있습니다.</p>
+
+  <div class="campus-layout">
+    <div class="campus-map-wrap">
+      <svg viewBox="0 0 860 620" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg3" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#0f1a14"/><stop offset="100%" stop-color="#080c0f"/></radialGradient>
+          <filter id="gl3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="sg3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect width="860" height="620" fill="url(#bg3)"/>
+        <path d="M0,500 L80,350 L160,420 L260,280 L360,380 L430,220 L500,340 L600,260 L700,350 L780,300 L860,380 L860,620 L0,620 Z" fill="rgba(10,18,12,0.6)"/>
+        <circle cx="430" cy="310" r="260" fill="none" stroke="rgba(122,154,122,0.15)" stroke-width="1" stroke-dasharray="8,6"/>
+        <circle cx="430" cy="310" r="240" fill="none" stroke="rgba(122,154,122,0.08)" stroke-width="1"/>
+        <line x1="430" y1="50" x2="430" y2="570" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="170" y1="310" x2="690" y2="310" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="246" y1="126" x2="614" y2="494" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+        <line x1="614" y1="126" x2="246" y2="494" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+        <text x="430" y="38" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.2)" font-family="Noto Sans KR" letter-spacing="3">북</text>
+        <text x="430" y="598" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.2)" font-family="Noto Sans KR" letter-spacing="3">남</text>
+        <text x="20" y="315" font-size="10" fill="rgba(255,255,255,0.2)" font-family="Noto Sans KR">서</text>
+        <text x="838" y="315" font-size="10" fill="rgba(255,255,255,0.2)" font-family="Noto Sans KR">동</text>
+
+        <!-- 만상루 -->
+        <g class="map-hs" id="hs-mansang" onclick="showCampus('mansang')">
+          <rect x="370" y="255" width="120" height="110" rx="4" fill="rgba(200,190,140,0.06)" filter="url(#sg3)"/>
+          <rect x="378" y="263" width="104" height="94" rx="3" fill="#1a1c14" stroke="#c8ba78" stroke-width="1.5"/>
+          <path d="M378,263 L430,250 L482,263" fill="none" stroke="#c8ba78" stroke-width="1.5"/>
+          <line x1="430" y1="263" x2="430" y2="357" stroke="rgba(200,190,140,0.3)" stroke-width="0.5"/>
+          <line x1="378" y1="310" x2="482" y2="310" stroke="rgba(200,190,140,0.3)" stroke-width="0.5"/>
+          <circle cx="430" cy="308" r="14" fill="none" stroke="rgba(200,190,140,0.5)" stroke-width="1" stroke-dasharray="3,2"/>
+          <circle cx="430" cy="308" r="7" fill="rgba(200,190,140,0.15)" stroke="rgba(200,190,140,0.4)" stroke-width="0.8"/>
+          <text x="430" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#c8ba78" font-family="Noto Serif KR">만상루</text>
+          <text x="430" y="392" text-anchor="middle" font-size="9" fill="rgba(200,190,140,0.5)" font-family="Noto Sans KR" letter-spacing="2">본관 · 중앙</text>
+        </g>
+
+        <!-- 흑암각 -->
+        <g class="map-hs" id="hs-heugam" onclick="showCampus('heugam')">
+          <rect x="360" y="72" width="140" height="85" rx="2" fill="#0e1218" stroke="#b0bcc8" stroke-width="1.5" filter="url(#gl3)"/>
+          <rect x="360" y="148" width="140" height="9" fill="rgba(176,188,200,0.1)"/>
+          <rect x="374" y="85" width="16" height="22" rx="1" fill="rgba(176,188,200,0.08)" stroke="rgba(176,188,200,0.2)" stroke-width="0.5"/>
+          <rect x="398" y="85" width="16" height="22" rx="1" fill="rgba(176,188,200,0.08)" stroke="rgba(176,188,200,0.2)" stroke-width="0.5"/>
+          <rect x="422" y="85" width="16" height="22" rx="1" fill="rgba(176,188,200,0.08)" stroke="rgba(176,188,200,0.2)" stroke-width="0.5"/>
+          <rect x="446" y="85" width="16" height="22" rx="1" fill="rgba(176,188,200,0.08)" stroke="rgba(176,188,200,0.2)" stroke-width="0.5"/>
+          <text x="430" y="126" text-anchor="middle" font-size="16" fill="rgba(176,188,200,0.4)">⚖</text>
+          <text x="430" y="170" text-anchor="middle" font-size="13" font-weight="bold" fill="#b0bcc8" font-family="Noto Serif KR">흑암각</text>
+          <text x="430" y="183" text-anchor="middle" font-size="9" fill="rgba(176,188,200,0.5)" font-family="Noto Sans KR" letter-spacing="1">명부계 · 북쪽 지하</text>
+          <line x1="430" y1="200" x2="430" y2="256" stroke="rgba(176,188,200,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
+
+        <!-- 운상루 -->
+        <g class="map-hs" id="hs-unsang" onclick="showCampus('unsang')">
+          <path d="M670,190 L720,140 L740,160 L730,230" fill="rgba(200,190,140,0.05)" stroke="rgba(200,190,140,0.1)" stroke-width="1"/>
+          <rect x="672" y="220" width="120" height="80" rx="2" fill="#18160a" stroke="#c8ba78" stroke-width="1.5" filter="url(#gl3)"/>
+          <ellipse cx="732" cy="214" rx="50" ry="14" fill="rgba(200,190,140,0.05)"/>
+          <path d="M672,220 Q690,205 732,210 Q774,205 792,220" fill="none" stroke="#c8ba78" stroke-width="1.2"/>
+          <text x="732" y="260" text-anchor="middle" font-size="18" fill="rgba(200,190,140,0.4)">☁</text>
+          <text x="732" y="316" text-anchor="middle" font-size="13" font-weight="bold" fill="#c8ba78" font-family="Noto Serif KR">운상루</text>
+          <text x="732" y="329" text-anchor="middle" font-size="9" fill="rgba(200,190,140,0.5)" font-family="Noto Sans KR" letter-spacing="1">신선계 · 동쪽 정상</text>
+          <line x1="672" y1="300" x2="488" y2="300" stroke="rgba(200,190,140,0.15)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
+
+        <!-- 가람촌 -->
+        <g class="map-hs" id="hs-garam" onclick="showCampus('garam')">
+          <circle cx="430" cy="530" r="22" fill="rgba(192,104,72,0.08)" stroke="rgba(192,104,72,0.2)" stroke-width="1"/>
+          <rect x="374" y="485" width="50" height="38" rx="1" fill="#1a0e0a" stroke="#c06848" stroke-width="1.2"/>
+          <rect x="434" y="485" width="50" height="38" rx="1" fill="#1a0e0a" stroke="#c06848" stroke-width="1.2"/>
+          <path d="M374,485 L399,476 L424,485" fill="rgba(192,104,72,0.15)" stroke="#c06848" stroke-width="1"/>
+          <path d="M434,485 L459,476 L484,485" fill="rgba(192,104,72,0.15)" stroke="#c06848" stroke-width="1"/>
+          <text x="430" y="542" text-anchor="middle" font-size="13" font-weight="bold" fill="#c06848" font-family="Noto Serif KR">가람촌</text>
+          <text x="430" y="556" text-anchor="middle" font-size="9" fill="rgba(192,104,72,0.5)" font-family="Noto Sans KR" letter-spacing="1">토속계 · 남쪽 평지</text>
+          <line x1="430" y1="475" x2="430" y2="365" stroke="rgba(192,104,72,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
+
+        <!-- 관성대 -->
+        <g class="map-hs" id="hs-gwanseong" onclick="showCampus('gwanseong')">
+          <path d="M100,290 Q100,250 148,250 Q196,250 196,290" fill="rgba(104,136,168,0.08)" stroke="#6888a8" stroke-width="1.5"/>
+          <rect x="100" y="290" width="96" height="55" rx="1" fill="#0a1018" stroke="#6888a8" stroke-width="1.5" filter="url(#gl3)"/>
+          <line x1="148" y1="250" x2="148" y2="270" stroke="rgba(104,136,168,0.4)" stroke-width="1.5"/>
+          <text x="148" y="276" text-anchor="middle" font-size="14" fill="rgba(104,136,168,0.5)">✦</text>
+          <circle cx="148" cy="318" r="12" fill="none" stroke="rgba(104,136,168,0.3)" stroke-width="1" stroke-dasharray="3,2"/>
+          <circle cx="148" cy="318" r="5" fill="rgba(104,136,168,0.2)"/>
+          <text x="148" y="362" text-anchor="middle" font-size="13" font-weight="bold" fill="#6888a8" font-family="Noto Serif KR">관성대</text>
+          <text x="148" y="375" text-anchor="middle" font-size="9" fill="rgba(104,136,168,0.5)" font-family="Noto Sans KR" letter-spacing="1">명리계 · 서쪽 고지</text>
+          <line x1="196" y1="318" x2="372" y2="310" stroke="rgba(104,136,168,0.15)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
+
+        <!-- 공용 시설들 -->
+        <g class="map-hs" id="hs-bimu" onclick="showCampus('bimu')">
+          <rect x="588" y="420" width="86" height="60" rx="2" fill="rgba(122,154,122,0.05)" stroke="rgba(122,154,122,0.3)" stroke-width="1"/>
+          <text x="631" y="448" text-anchor="middle" font-size="10" fill="rgba(122,154,122,0.7)">⚔</text>
+          <text x="631" y="463" text-anchor="middle" font-size="11" font-weight="500" fill="rgba(122,154,122,0.8)" font-family="Noto Serif KR">비무대</text>
+          <text x="631" y="475" text-anchor="middle" font-size="9" fill="rgba(122,154,122,0.4)" font-family="Noto Sans KR">대연무장</text>
+        </g>
+        <g class="map-hs" id="hs-biwon" onclick="showCampus('biwon')">
+          <ellipse cx="590" cy="310" rx="44" ry="34" fill="rgba(122,154,122,0.05)" stroke="rgba(122,154,122,0.25)" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="590" y="306" text-anchor="middle" font-size="10" fill="rgba(122,154,122,0.6)">🌸</text>
+          <text x="590" y="322" text-anchor="middle" font-size="11" font-weight="500" fill="rgba(122,154,122,0.8)" font-family="Noto Serif KR">비원</text>
+        </g>
+        <g class="map-hs" id="hs-sura" onclick="showCampus('sura')">
+          <rect x="348" y="402" width="82" height="46" rx="2" fill="rgba(122,154,122,0.05)" stroke="rgba(122,154,122,0.25)" stroke-width="1"/>
+          <text x="389" y="422" text-anchor="middle" font-size="10" fill="rgba(122,154,122,0.6)">🏮</text>
+          <text x="389" y="438" text-anchor="middle" font-size="11" font-weight="500" fill="rgba(122,154,122,0.8)" font-family="Noto Serif KR">수라간</text>
+        </g>
+        <g class="map-hs" id="hs-hwal" onclick="showCampus('hwal')">
+          <rect x="276" y="270" width="82" height="46" rx="2" fill="rgba(122,154,122,0.05)" stroke="rgba(122,154,122,0.25)" stroke-width="1"/>
+          <text x="317" y="291" text-anchor="middle" font-size="10" fill="rgba(122,154,122,0.6)">⚕</text>
+          <text x="317" y="307" text-anchor="middle" font-size="11" font-weight="500" fill="rgba(122,154,122,0.8)" font-family="Noto Serif KR">활인서</text>
+        </g>
+        <g class="map-hs" id="hs-jang" onclick="showCampus('jang')">
+          <rect x="256" y="180" width="82" height="46" rx="2" fill="rgba(122,154,122,0.05)" stroke="rgba(122,154,122,0.25)" stroke-width="1"/>
+          <text x="297" y="200" text-anchor="middle" font-size="10" fill="rgba(122,154,122,0.6)">📚</text>
+          <text x="297" y="216" text-anchor="middle" font-size="11" font-weight="500" fill="rgba(122,154,122,0.8)" font-family="Noto Serif KR">장서각</text>
+        </g>
+        <g class="map-hs" id="hs-manmul" onclick="showCampus('manmul')">
+          <rect x="504" y="180" width="70" height="40" rx="2" fill="rgba(122,154,122,0.05)" stroke="rgba(122,154,122,0.25)" stroke-width="1"/>
+          <text x="539" y="197" text-anchor="middle" font-size="9" fill="rgba(122,154,122,0.6)">🛍</text>
+          <text x="539" y="212" text-anchor="middle" font-size="10" font-weight="500" fill="rgba(122,154,122,0.7)" font-family="Noto Serif KR">만물상</text>
+        </g>
+        <g class="map-hs" id="hs-simdo" onclick="showCampus('simdo')">
+          <rect x="488" y="240" width="68" height="38" rx="2" fill="rgba(138,110,58,0.05)" stroke="rgba(138,110,58,0.2)" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="522" y="257" text-anchor="middle" font-size="9" fill="rgba(138,110,58,0.5)">⚖</text>
+          <text x="522" y="270" text-anchor="middle" font-size="9" font-weight="500" fill="rgba(138,110,58,0.6)" font-family="Noto Serif KR">심도식장</text>
+        </g>
+        <!-- 청안재 -->
+        <g class="map-hs" id="hs-cheong" onclick="showCampus('cheong')">
+          <rect x="588" y="160" width="86" height="52" rx="2" fill="rgba(138,110,58,0.06)" stroke="rgba(138,110,58,0.25)" stroke-width="1"/>
+          <text x="631" y="182" text-anchor="middle" font-size="10" fill="rgba(138,110,58,0.6)">🍵</text>
+          <text x="631" y="197" text-anchor="middle" font-size="10" font-weight="500" fill="rgba(138,110,58,0.7)" font-family="Noto Serif KR">청안재</text>
+          <text x="631" y="207" text-anchor="middle" font-size="8" fill="rgba(138,110,58,0.35)" font-family="Noto Sans KR">교직원 전용</text>
+        </g>
+        <!-- 흑무계 폐병동 -->
+        <g class="map-hs" id="hs-heugmu" onclick="showCampus('heugmu')">
+          <rect x="30" y="400" width="130" height="120" rx="2" fill="rgba(128,104,152,0.04)"/>
+          <line x1="52" y1="520" x2="55" y2="400" stroke="rgba(60,50,70,0.5)" stroke-width="3"/>
+          <line x1="70" y1="520" x2="68" y2="400" stroke="rgba(60,50,70,0.5)" stroke-width="3"/>
+          <line x1="88" y1="520" x2="92" y2="400" stroke="rgba(60,50,70,0.5)" stroke-width="3"/>
+          <line x1="106" y1="520" x2="103" y2="400" stroke="rgba(60,50,70,0.5)" stroke-width="3"/>
+          <line x1="124" y1="520" x2="128" y2="400" stroke="rgba(60,50,70,0.5)" stroke-width="3"/>
+          <rect x="44" y="430" width="100" height="72" rx="1" fill="#0e0810" stroke="rgba(128,104,152,0.5)" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="44" y1="430" x2="144" y2="502" stroke="rgba(128,104,152,0.2)" stroke-width="1"/>
+          <line x1="144" y1="430" x2="44" y2="502" stroke="rgba(128,104,152,0.2)" stroke-width="1"/>
+          <text x="94" y="470" text-anchor="middle" font-size="20" fill="rgba(128,104,152,0.3)">🚫</text>
+          <ellipse cx="94" cy="502" rx="60" ry="12" fill="rgba(128,104,152,0.06)"/>
+          <text x="94" y="518" text-anchor="middle" font-size="10" font-weight="600" fill="rgba(128,104,152,0.7)" font-family="Noto Serif KR">구 흑무계 본당</text>
+          <text x="94" y="530" text-anchor="middle" font-size="8" fill="rgba(128,104,152,0.4)" font-family="Noto Sans KR">폐쇄 구역</text>
+        </g>
+        <!-- 교문 -->
+        <rect x="410" y="586" width="40" height="24" rx="1" fill="rgba(122,154,122,0.08)" stroke="rgba(122,154,122,0.2)" stroke-width="1"/>
+        <line x1="410" y1="586" x2="410" y2="610" stroke="rgba(122,154,122,0.3)" stroke-width="2"/>
+        <line x1="450" y1="586" x2="450" y2="610" stroke="rgba(122,154,122,0.3)" stroke-width="2"/>
+        <text x="430" y="600" text-anchor="middle" font-size="8" fill="rgba(122,154,122,0.5)" font-family="Noto Sans KR" letter-spacing="1">정문</text>
+      </svg>
+    </div>
+
+    <!-- 캠퍼스 인포 패널 -->
+    <div class="campus-panel">
+      <div class="campus-default" id="cp-default">
+        <div class="campus-default-icon">🗺️</div>
+        <p>지도에서 건물이나<br>시설을 클릭하면<br>상세 정보가 표시됩니다.</p>
+      </div>
+      <!-- 카드들 -->
+      <div class="campus-card" id="cp-mansang" style="border-top-color:#c8ba78"><span class="campus-card-icon">🏛</span><div class="campus-card-name" style="color:#5a4a1a">만상루 (萬象樓)</div><span class="campus-card-sub">본관 · 중앙</span><p class="campus-card-desc">학교의 중심. 중앙 로비에 영혼의 형태를 비추는 다뉴세문경(청동거울)이 부유. 오방색 연꽃이 학교 평화도에 따라 피고 지며, 한쪽 꽃잎은 흑무계 사건으로 검게 타들어 간 채 남아있다.</p><div class="campus-tags"><span class="campus-tag">본관</span><span class="campus-tag">다뉴세문경</span><span class="campus-tag">오방색 연꽃</span></div></div>
+      <div class="campus-card" id="cp-heugam" style="border-top-color:#2a3a4e"><span class="campus-card-icon">⚖️</span><div class="campus-card-name" style="color:#2a3a4e">흑암각 (黑暗閣)</div><span class="campus-card-sub">명부계 본거지 · 북쪽 지하</span><p class="campus-card-desc">햇빛이 들지 않는 흑백 화강암 전각. 끝을 알 수 없는 지하 도서관과 업보 재판소가 있으며 항상 엄숙하고 조용하다.</p><div class="campus-tags"><span class="campus-tag">명부계</span><span class="campus-tag">지하 도서관</span><span class="campus-tag">업보 재판소</span></div></div>
+      <div class="campus-card" id="cp-unsang" style="border-top-color:#5a4a1a"><span class="campus-card-icon">☁️</span><div class="campus-card-name" style="color:#5a4a1a">운상루 (雲上樓)</div><span class="campus-card-sub">신선계 본거지 · 동쪽 산 정상</span><p class="campus-card-desc">깎아지른 절벽 위 구름에 반쯤 가려진 화려한 누각. 비행술·축지법 없이는 등교하기 힘들다. 은은한 향냄새와 가야금 소리.</p><div class="campus-tags"><span class="campus-tag">신선계</span><span class="campus-tag">절벽 위 누각</span><span class="campus-tag">비행술 필요</span></div></div>
+      <div class="campus-card" id="cp-garam" style="border-top-color:#5a2010"><span class="campus-card-icon">👹</span><div class="campus-card-name" style="color:#5a2010">가람촌</div><span class="campus-card-sub">토속계 본거지 · 남쪽 평지</span><p class="campus-card-desc">커다란 당산나무가 있는 한옥마을 형태. 곳곳의 평상에서 전통 음식을 먹거나 토속 놀이를 현대적으로 즐기는 가장 인간적이고 따뜻한 공간.</p><div class="campus-tags"><span class="campus-tag">토속계</span><span class="campus-tag">한옥마을</span><span class="campus-tag">당산나무</span></div></div>
+      <div class="campus-card" id="cp-gwanseong" style="border-top-color:#1a3050"><span class="campus-card-icon">🧭</span><div class="campus-card-name" style="color:#1a3050">관성대 (觀星臺)</div><span class="campus-card-sub">명리계 본거지 · 서쪽 고지대</span><p class="campus-card-desc">지붕이 열리는 천문대와 팔각정이 결합된 건물. 내부 전체가 톱니바퀴처럼 돌아가며 별자리로 기운의 흐름을 실시간 분석한다.</p><div class="campus-tags"><span class="campus-tag">명리계</span><span class="campus-tag">천문대</span><span class="campus-tag">기운 분석</span></div></div>
+      <div class="campus-card" id="cp-bimu" style="border-top-color:#4a7a5a"><span class="campus-card-icon">⚔️</span><div class="campus-card-name" style="color:#3a6a4a">비무대 (飛武臺)</div><span class="campus-card-sub">대연무장 · 남동쪽</span><p class="campus-card-desc">버튼 하나로 절벽·호수·대나무숲으로 지형이 변환되는 대연무장. 관중석에는 투명 결계가 설치되어 있다.</p><div class="campus-tags"><span class="campus-tag">대연무장</span><span class="campus-tag">지형 변환</span><span class="campus-tag">공식 결투</span></div></div>
+      <div class="campus-card" id="cp-biwon" style="border-top-color:#4a7a5a"><span class="campus-card-icon">🌸</span><div class="campus-card-name" style="color:#3a6a4a">비원 (秘苑)</div><span class="campus-card-sub">공용 휴게 정원 · 중앙 우측</span><p class="campus-card-desc">사시사철 지지 않는 매화나무와 이무기 새끼 비단잉어가 있는 실내 정원. 밤에는 정령들이 반딧불처럼 날아다닌다.</p><div class="campus-tags"><span class="campus-tag">휴게 정원</span><span class="campus-tag">매화나무</span><span class="campus-tag">이무기 새끼</span></div></div>
+      <div class="campus-card" id="cp-sura" style="border-top-color:#4a7a5a"><span class="campus-card-icon">🏮</span><div class="campus-card-name" style="color:#3a6a4a">수라간</div><span class="campus-card-sub">학생 식당 · 중앙 하단</span><p class="campus-card-desc">천장에 청사초롱이 수백 개 매달리고 요괴 주방장들이 불쇼를 하며 요리하는 식당. 파벌마다 식성이 달라 메뉴가 기상천외하다.</p><div class="campus-tags"><span class="campus-tag">학생 식당</span><span class="campus-tag">요괴 주방장</span><span class="campus-tag">파벌별 메뉴</span></div></div>
+      <div class="campus-card" id="cp-hwal" style="border-top-color:#4a7a5a"><span class="campus-card-icon">⚕️</span><div class="campus-card-name" style="color:#3a6a4a">활인서 (活人署)</div><span class="campus-card-sub">보건실 · 중앙 좌측</span><p class="campus-card-desc">소독약 대신 쑥·한약재 냄새. 옥돌 평상에서 재생 부적과 탕약으로 치료받는다. 보건교사의 정체는 불명.</p><div class="campus-tags"><span class="campus-tag">보건실</span><span class="campus-tag">탕약 치료</span><span class="campus-tag">정체 불명 교사</span></div></div>
+      <div class="campus-card" id="cp-jang" style="border-top-color:#4a7a5a"><span class="campus-card-icon">📚</span><div class="campus-card-name" style="color:#3a6a4a">장서각 (藏書閣)</div><span class="campus-card-sub">도서관 · 중앙 좌상</span><p class="campus-card-desc">공중 부유하는 책들을 사서가 채찍으로 길들이는 도서관. 금서 구역 존재. 웹소설 단행본을 뇌물로 주면 금서 구역 출입증을 몰래 내준다는 소문.</p><div class="campus-tags"><span class="campus-tag">도서관</span><span class="campus-tag">부유하는 책</span><span class="campus-tag">금서 구역</span></div></div>
+      <div class="campus-card" id="cp-manmul" style="border-top-color:#4a7a5a"><span class="campus-card-icon">🛍</span><div class="campus-card-name" style="color:#3a6a4a">만물상 (萬物商)</div><span class="campus-card-sub">매점</span><p class="campus-card-desc">벼락치기용 부적수, 체력 회복 산삼 젤리 등을 판매하는 기상천외한 매점. 재고가 매일 바뀐다.</p><div class="campus-tags"><span class="campus-tag">매점</span><span class="campus-tag">부적수</span><span class="campus-tag">산삼 젤리</span></div></div>
+      <div class="campus-card" id="cp-simdo" style="border-top-color:#8a6e3a"><span class="campus-card-icon">⚖️</span><div class="campus-card-name" style="color:#8a6e3a">심도식장 (審度式場)</div><span class="campus-card-sub">업보 측정소 · 추분 한시 개방</span><p class="campus-card-desc">추분 심도식 때 한시적으로 개방되는 공간. 저울로 학생의 기운과 영혼의 무게를 측정해 데이터화한다. 결과로 백귀야행 조가 편성된다.</p><div class="campus-tags"><span class="campus-tag">추분 한시 개방</span><span class="campus-tag">기운 측정</span><span class="campus-tag">심도식</span></div></div>
+      <div class="campus-card" id="cp-cheong" style="border-top-color:#8a6e3a"><span class="campus-card-icon">🍵</span><div class="campus-card-name" style="color:#8a6e3a">청안재 (淸安齋)</div><span class="campus-card-sub">교직원 기숙사 · 학생 출입 통제</span><p class="campus-card-desc">겉보기엔 고즈넉한 한옥 단지이나 내부는 공간 확장 진법이 적용되어 아득하게 넓다. 강림 차사의 암막 호실, 김태산 교수의 전용 헬스장, 태을 교감의 다도실, 공용 신선 노천탕 등이 숨어있다.</p><div class="campus-tags"><span class="campus-tag">교직원 전용</span><span class="campus-tag">공간 확장 진법</span><span class="campus-tag">신선 노천탕</span></div></div>
+      <div class="campus-card" id="cp-heugmu" style="border-top-color:rgba(185,147,211,.8);background:#0e0c12;"><span class="campus-card-icon">🚫</span><div class="campus-card-name" style="color:rgba(185,147,211,.95)">구 흑무계 본당 건물</div><span class="campus-card-sub" style="color:rgba(185,147,211,.7)">폐쇄 구역 · 대나무숲 내</span><p class="campus-card-desc" style="color:rgba(255,255,255,.85)">과거 흑주술 연구 중 대형 사고가 발생한 후 강제 폐쇄된 구역. 봉인 부적 수백 장이 붙어 있으며 항상 안개가 낀다.</p><div class="campus-tags"><span class="campus-tag" style="border-color:rgba(185,147,211,.4);color:rgba(185,147,211,.8)">출입 금지</span><span class="campus-tag" style="border-color:rgba(185,147,211,.4);color:rgba(185,147,211,.8)">봉인 중</span></div><span class="campus-restricted">⛔ 출입 금지 구역</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 학사 안내 -->
+<div class="sec-full bg-white border-top" id="academics">
+  <div class="inner">
+    <span class="tag">ACADEMICS · 학사 안내</span>
+    <h2 class="sec-title">교육 과정 및<br>연간 행사</h2>
+    <div class="gold-line"></div>
+    <div class="academics-grid">
+      <div>
+        <div class="dept-detail-lbl">공통 필수 과목 (1~2학년)</div>
+        <div class="curriculum-list">
+          <div class="cur-item"><span class="cur-num">01</span><div><div class="cur-name">학부별 능력 기초 교육</div><div class="cur-desc">각 학부에 맞는 기초 능력 교육을 실시합니다.</div></div></div>
+          <div class="cur-item"><span class="cur-num">02</span><div><div class="cur-name">기초 진법 및 부적학</div><div class="cur-desc">부적의 기하학적 패턴을 그리는 수업. 태블릿·휴대폰 등 전자기기 연동 인터넷 전용 부적학 수업도 병행.</div></div></div>
+          <div class="cur-item"><span class="cur-num">03</span><div><div class="cur-name">업보와 인과율 관리학</div><div class="cur-desc">능력 사용에 따라 쌓이는 업보를 관리하고 정화하는 방법.</div></div></div>
+          <div class="cur-item"><span class="cur-num">04</span><div><div class="cur-name">생존 체육</div><div class="cur-desc">축지법, 호신술, 요괴의 급소 타격법 등 실전 생존 중심의 체육 수업.</div></div></div>
+          <div class="cur-item"><span class="cur-num">05</span><div><div class="cur-name">언령(言靈) 기초</div><div class="cur-desc">말에 힘을 싣는 발성법과 고사성어·시조를 활용한 마법 발동법. 붓글씨·시조로 결계 치기 등.</div></div></div>
+        </div>
+        <div class="karma-box">
+          <p>업보(業報)는 단순한 벌점이 아닌 기(氣)의 흔적이자 능력 면허 시스템이다. 허가 없이 능력을 크게 쓰거나 감정이 폭주할 때 자연스럽게 쌓이며, 잘 관리할수록 졸업 후 더 큰 능력을 사용할 수 있게 된다.</p>
+          <ul>
+            <li>업보 과다 축적 시 능력에 제한이 걸림</li>
+            <li>봉사·수련·파벌별 정화 의식으로 업보 차감</li>
+            <li>매년 추분 심도식(審度式)에서 기운 측정 실시</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="dept-detail-lbl">연간 주요 행사</div>
+        <div class="cal-list">
+          <div class="cal-item"><span class="cal-month">3월 · 경칩</span><div><div class="cal-event">봄맞이 장터</div><div class="cal-desc">파벌별 부스 운영. 주술 아이템·부적·단약 거래. 신입생이 선배 능력 처음 구경하는 날.</div></div></div>
+          <div class="cal-item"><span class="cal-month">5월 · 단오</span><div><div class="cal-event">삼산 연합 교류전</div><div class="cal-desc">은비고 vs 천왕고 vs 백록고. 매년 개최되는 3대 학교 연합 비무 대회.</div></div></div>
+          <div class="cal-item"><span class="cal-month">6월 · 하지</span><div><div class="cal-event">수전 축제 (水戰)</div><div class="cal-desc">전교생 수마법 전투. 해 지면 소원 부적 밤하늘로 날리는 피날레.</div></div></div>
+          <div class="cal-item"><span class="cal-month">9월 · 추분</span><div><div class="cal-event">심도식 (審度式)</div><div class="cal-desc">저울로 기운·영혼 무게 측정. 결과로 백귀야행 조 편성.</div></div></div>
+          <div class="cal-item"><span class="cal-month">10월 · 상강</span><div><div class="cal-event">백귀야행 (百鬼夜行)</div><div class="cal-desc">파벌 섞인 조 편성 담력 훈련. 폐구역 탐험 + 중저급 요괴 퇴치. 파벌 간 연합 작전.</div></div></div>
+          <div class="cal-item"><span class="cal-month">12월 · 동지</span><div><div class="cal-event">등불 축제 + 팥죽 연회</div><div class="cal-desc">소원 등불을 하늘로 띄워 업보 정화. 팥죽 새알심 속 행운 아이템 연회.</div></div></div>
+        </div>
+        <div class="절기-section-title" style="margin-bottom:12px;">소소한 절기 일상</div>
+        <div class="cal-list">
+          <div class="cal-item"><span class="cal-month">1월 · 대한</span><div><div class="cal-event">눈밭 체육 훈련</div><div class="cal-desc">김태산 교수 주도. 마무리는 조왕신 특대형 찐빵.</div></div></div>
+          <div class="cal-item"><span class="cal-month">2월 · 입춘</span><div><div class="cal-event">입춘대길 부적 나눔</div><div class="cal-desc">명리계 입춘대길 부적 붙이기.</div></div></div>
+          <div class="cal-item"><span class="cal-month">4월 · 곡우</span><div><div class="cal-event">단약 춘차 배포</div><div class="cal-desc">신선계가 첫 빗물로 단약 춘차 제조·배포.</div></div></div>
+          <div class="cal-item"><span class="cal-month">6월 · 망종</span><div><div class="cal-event">모내기 알바 대소동</div><div class="cal-desc">토속계 모내기 알바 대소동.</div></div></div>
+          <div class="cal-item"><span class="cal-month">8월 · 백중</span><div><div class="cal-event">우란분절 위령제</div><div class="cal-desc">명부계 주관. 각 잡힌 검은 제복 차림으로 원귀를 달래고 연꽃등을 띄우는 장엄한 의식.</div></div></div>
+          <div class="cal-item"><span class="cal-month">8월 · 처서</span><div><div class="cal-event">업보초 벌초 작업</div><div class="cal-desc">명부계 선도부 주도. 방학 동안 쌓인 탁한 기운을 먹고 핏빛으로 자란 독초들을 낫으로 베어내고 정화.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 구성원 -->
+<section class="sec border-top" id="members">
+  <span class="tag">MEMBERS · 구성원</span>
+  <h2 class="sec-title">교직원 및<br>학생 임원</h2>
+  <div class="gold-line"></div>
+  <div class="member-tabs">
+    <div class="member-tab active" onclick="switchMember('staff',this)">교직원</div>
+    <div class="member-tab" onclick="switchMember('student',this)">학생 임원</div>
+  </div>
+
+  <!-- 교직원 -->
+  <div class="member-panel active" id="mp-staff">
+    <div class="staff-sec">
+      <div class="staff-sec-title">학교 수뇌부</div>
+      <div class="staff-grid">
+        <div class="staff-card"><span class="staff-role">교장</span><div class="staff-name">마고 (麻姑)</div><div class="staff-id">한반도 창세신 마고할미 현신</div><div class="staff-desc">세계관 최강자. 은발 칼단발에 화이트 수트. 은장도 만년필로 공간을 벰. 평소엔 인자하지만 선을 넘으면 압도적인 무력을 보여준다. <em>"선 넘으면 할미한테 혼난다?"</em></div></div>
+        <div class="staff-card"><span class="staff-role">제1교감</span><div class="staff-name">태을 (太乙)</div><div class="staff-id">옥황상제 전직 비서실장</div><div class="staff-desc">전통과 규율의 화신. 전통 두루마기 정장 차림의 깐깐한 꼰대. "태블릿으로 마법 쓰다니 말세"를 입에 달고 산다.</div></div>
+        <div class="staff-card"><span class="staff-role">제2교감</span><div class="staff-name">호연 (狐姸)</div><div class="staff-id">천 년 묵은 구미호 · 전직 IT기업 CEO</div><div class="staff-desc">트렌드와 실용의 화신. 화려한 명품으로 치장한 커리어우먼. 학교에 최첨단 시스템을 도입한 장본인. 태을과 매일 회의실 기싸움 중.</div></div>
+      </div>
+    </div>
+    <div class="staff-sec">
+      <div class="staff-sec-title">학부 담당 교수</div>
+      <div class="staff-grid">
+        <div class="staff-card"><span class="staff-role" style="color:var(--myungbu)">명부계 · 명부차사</span><div class="staff-name">강림</div><div class="staff-id">저승사자 본인</div><div class="staff-desc">다크서클이 진하다. 아이스 아메리카노 상시 소지. 학생들을 겉으로는 귀찮아하지만 위기 시 가장 먼저 구출하러 달려오는 편.</div></div>
+        <div class="staff-card"><span class="staff-role" style="color:var(--sinseon)">신선계 교수</span><div class="staff-name">백 학 (白鶴)</div><div class="staff-id">본체는 천연기념물 학(鶴)</div><div class="staff-desc">은발에 옥피리. 늘 우아하게 웃는 얼굴로 뼈를 때리는 팩폭을 날리며 과제 폭탄을 투하한다.</div></div>
+        <div class="staff-card"><span class="staff-role" style="color:var(--tosok)">토속계 교수</span><div class="staff-name">김태산</div><div class="staff-id">수백 년 묵은 도깨비 (애칭: 김서방)</div><div class="staff-desc">2m가 넘는 거구에 개량 한복 위로 아디다스 져지를 걸쳐 입음. 학생들을 허물없이 대하는 호탕한 동네 큰형님 스타일.</div></div>
+        <div class="staff-card"><span class="staff-role" style="color:var(--myungri)">명리계 교수</span><div class="staff-name">맹 지안</div><div class="staff-id">맹인 점술가</div><div class="staff-desc">비단 천으로 눈을 가리고 다니지만 별자리와 기운으로 누구보다 정확하게 상황을 읽는다. 전자기기와 음성 AI를 적극 활용. 전교 최강 진법 결계 보유.</div></div>
+      </div>
+    </div>
+    <div class="staff-sec">
+      <div class="staff-sec-title">기타 교직원</div>
+      <div class="staff-grid">
+        <div class="staff-card"><span class="staff-role">장서각 사서</span><div class="staff-name">책귀 (冊鬼)</div><div class="staff-id">책에 미쳐 죽은 귀신</div><div class="staff-desc">공중 부유 금서들을 채찍으로 길들이며 관리. 웹소설 단행본 뇌물을 주면 금서 구역 출입증을 몰래 끊어준다는 소문이 있다.</div></div>
+        <div class="staff-card"><span class="staff-role">수라간 영양사</span><div class="staff-name">조왕신 (竈王神)</div><div class="staff-id">부뚜막의 신</div><div class="staff-desc">부뚜막의 신. 밥 남기면 국자로 불덩이. 맛있게 먹으면 특식을 챙겨준다.</div></div>
+        <div class="staff-card"><span class="staff-role">교문 경비</span><div class="staff-name">해태 (獬豸)</div><div class="staff-id">선악을 구별하는 전설의 동물</div><div class="staff-desc">평소엔 경비실에서 조는 털보 아저씨처럼 보이지만, 외부 침입 시 거대한 화염 짐승으로 변해 학교를 지킨다.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 학생 임원 -->
+  <div class="member-panel" id="mp-student">
+    <div class="student-grid">
+      <div class="stu-card" style="border-top-color:var(--myungbu)"><span class="stu-faction" style="color:var(--myungbu)">⚖ 명부계</span><div class="stu-name">염기하</div><div class="stu-role">학생회장</div><div class="stu-id">염라대왕 직계 후손</div><p class="stu-desc">학교의 모든 규칙을 통제하는 냉혈 완벽주의자. 태블릿으로 학생들의 업보 벌점을 관리하며 교칙 위반을 용납하지 않는다.</p><div class="stu-tags"><span class="stu-tag">#냉혈</span><span class="stu-tag">#완벽주의</span></div></div>
+      <div class="stu-card" style="border-top-color:var(--myungbu)"><span class="stu-faction" style="color:var(--myungbu)">⚖ 명부계</span><div class="stu-name">도유진</div><div class="stu-role">선도부장</div><div class="stu-id">아수라 혼혈</div><p class="stu-desc">평소엔 말수가 적고 무뚝뚝하지만 전투가 시작되거나 누군가 선을 넘으면 눈동자가 금빛으로 변하며 폭주하는 행동대장.</p><div class="stu-tags"><span class="stu-tag">#무뚝뚝</span><span class="stu-tag">#금빛눈동자</span><span class="stu-tag">#폭주형</span></div></div>
+      <div class="stu-card" style="border-top-color:var(--sinseon)"><span class="stu-faction" style="color:var(--sinseon)">☁ 신선계</span><div class="stu-name">류 청</div><div class="stu-role">학생회 부회장</div><div class="stu-id">동해 용왕 37대손 (수룡)</div><p class="stu-desc">나른하고 여유로운 귀공자. 비 오는 날이면 능력이 극대화된다. 매사 능글맞게 말하는 편이지만 속내를 알 수 없다.</p><div class="stu-tags"><span class="stu-tag">#귀공자</span><span class="stu-tag">#수룡</span></div></div>
+      <div class="stu-card" style="border-top-color:var(--sinseon)"><span class="stu-faction" style="color:var(--sinseon)">☁ 신선계</span><div class="stu-name">천소희</div><div class="stu-role">연단술 수석</div><div class="stu-id">선녀 핏줄</div><p class="stu-desc">누구보다 우아하고 기품 넘치는 편이지만 취미는 가마솥에 진귀한 약초를 때려 넣고 폭파시키는 것. 맑은 눈의 광인.</p><div class="stu-tags"><span class="stu-tag">#우아함</span><span class="stu-tag">#연단술광인</span><span class="stu-tag">#갭모에</span></div></div>
+      <div class="stu-card" style="border-top-color:var(--tosok)"><span class="stu-faction" style="color:var(--tosok)">👹 토속계</span><div class="stu-name">백호연</div><div class="stu-role">행동대장</div><div class="stu-id">태백산 호랑이 산신 혈통</div><p class="stu-desc">헝클어진 붉은 머리에 화려한 스카잔을 걸친 반항아. 학교 모든 소문을 아는 인싸이며 유저를 "내 짝꿍"이라 부르며 졸졸 따라다닌다.</p><div class="stu-tags"><span class="stu-tag">#대형견</span><span class="stu-tag">#인싸</span><span class="stu-tag">#의리파</span></div></div>
+      <div class="stu-card" style="border-top-color:var(--tosok)"><span class="stu-faction" style="color:var(--tosok)">👹 토속계</span><div class="stu-name">송아리</div><div class="stu-role">정보부장</div><div class="stu-id">구미호 후손</div><p class="stu-desc">화려한 외모와 여우구슬로 사람을 홀리는 학교 최고의 퀸카. 새침하고 도도해 보이지만 자기 사람이 괴롭힘당하는 건 절대 못 보는 화끈한 편.</p><div class="stu-tags"><span class="stu-tag">#새침</span><span class="stu-tag">#의외로의리파</span></div></div>
+      <div class="stu-card" style="border-top-color:var(--myungri)"><span class="stu-faction" style="color:var(--myungri)">🧭 명리계</span><div class="stu-name">천지윤</div><div class="stu-role">전략 참모</div><div class="stu-id">사주명리 천재</div><p class="stu-desc">은테 안경에 다크 아카데미아 스타일을 입은 예민한 너드. 가끔 팩폭을 날리지만 뒤에서는 완벽한 결계로 유저를 서포트해주는 든든한 두뇌.</p><div class="stu-tags"><span class="stu-tag">#두뇌파</span><span class="stu-tag">#서포터</span><span class="stu-tag">#팩폭러</span></div></div>
+      <div class="stu-card" style="border-top-color:var(--myungri)"><span class="stu-faction" style="color:var(--myungri)">🧭 명리계</span><div class="stu-name">윤해수</div><div class="stu-role">진법 설계 수석</div><div class="stu-id">관상 대가</div><p class="stu-desc">사람의 얼굴만 보고도 과거·미래·거짓말 여부를 꿰뚫어 본다. 항상 나침반(윤도)을 돌리며 공간의 좌표를 비틀어 함정을 설계한다.</p><div class="stu-tags"><span class="stu-tag">#관상</span><span class="stu-tag">#진법설계</span></div></div>
+      <div class="stu-card heugmu-card"><span class="stu-faction">🚫 흑무계</span><div class="stu-name">흑 연</div><div class="stu-role">— — —</div><div class="stu-id">천재 흑마법사</div><p class="stu-desc">흑무계 폐지 후 학교의 그림자에 숨어살아간다는 소문이 돈다.</p><div class="stu-tags"><span class="stu-tag" style="border-color:rgba(185,147,211,.4);color:rgba(185,147,211,.8)">#소문</span><span class="stu-tag" style="border-color:rgba(185,147,211,.4);color:rgba(185,147,211,.8)">#그림자</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">隱秘高校</div>
+  <div class="footer-slogan">知天命 守人間</div>
+  <p>계룡 은비 고등학교 · 결계 내부 한정 열람</p>
+</footer>
+
+<script>
+// 학부 탭
+function switchDept(k,el){
+  document.querySelectorAll('.dept-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.dept-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('dp-'+k).classList.add('active');
+  el.classList.add('active');
+}
+
+// 흑무계 잠금 해제
+function unlockHeugmu(){
+  const btn = document.querySelector('.heugmu-lock-btn');
+  btn.style.display='none';
+  const msgs = ['권한 확인...','데이터 전송 완료.'];
+  let i=0;
+  const overlay = document.getElementById('hm-overlay');
+  const p = document.createElement('div');
+  p.className='heugmu-access-text';
+  p.style.cssText='font-size:10px;letter-spacing:.15em;color:rgba(185,147,211,.8);margin-top:4px;';
+  overlay.appendChild(p);
+  const iv = setInterval(()=>{
+    p.textContent=msgs[i];
+    i++;
+    if(i>=msgs.length){
+      clearInterval(iv);
+      setTimeout(()=>{
+        overlay.classList.add('unlocked');
+        // 잠금 해제 시 블러(filter) 제거 및 터치 활성화
+        const content = document.getElementById('hm-content');
+        content.style.filter = 'none';
+        content.style.pointerEvents = 'auto';
+        content.style.userSelect = 'auto';
+      },600);
+    }
+  },800);
+}
+
+// 구성원 탭
+function switchMember(k,el){
+  document.querySelectorAll('.member-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.member-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('mp-'+k).classList.add('active');
+  el.classList.add('active');
+}
+
+// 캠퍼스 맵
+function showCampus(k){
+  document.querySelectorAll('.campus-card').forEach(c=>c.classList.remove('show'));
+  document.getElementById('cp-default').style.display='none';
+  const card = document.getElementById('cp-'+k);
+  if(card) card.classList.add('show');
+  document.querySelectorAll('.map-hs').forEach(h=>h.classList.remove('active-hs'));
+  const hs = document.getElementById('hs-'+k);
+  if(hs) hs.classList.add('active-hs');
+}
+
+// 네비 활성화
+const navLinks = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>{
+        l.classList.remove('active');
+        if(l.getAttribute('href')==='#'+e.target.id) l.classList.add('active');
+      });
+    }
+  });
+},{threshold:0.25});
+['home','about','departments','costume','campus','academics','members'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) obs.observe(el);
+});
+</script>
+</body>
+</html>
